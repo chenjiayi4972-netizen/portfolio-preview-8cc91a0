@@ -52,7 +52,7 @@ function placeholder(id, extraClass = '', options = {}) {
   const source = displayPath(item);
   const priority = imagePriority(id, item);
   const zoomSource = options.lightbox ? zoomPath(item) : '';
-  const loading = priority >= 120 ? 'eager' : 'lazy';
+  const loading = 'eager';
   const fetchPriority = priority >= 100 ? 'high' : priority >= 90 ? 'auto' : 'low';
   return `<div class="art-placeholder ${extraClass}" data-id="${id}" data-path="${item.path}">
     <img class="asset-image" src="${source}" data-zoom-src="${zoomSource}" data-asset-id="${id}" data-priority="${priority}" alt="${item.name}" loading="${loading}" decoding="async" fetchpriority="${fetchPriority}" />
@@ -221,7 +221,7 @@ function gameStudiesPage() {
     <section class="game-study-list">${studies.map(item => {
       const image = asset(item.asset);
       const priority = imagePriority(item.asset, image);
-      const loading = priority >= 120 ? 'eager' : 'lazy';
+      const loading = 'eager';
       const fetchPriority = priority >= 120 ? 'high' : 'low';
       return `<article class="game-study-case" id="${item.id}">
         <div class="game-study-case-head"><span class="game-study-number">${item.no}</span><div><h2>${item.title}</h2><p>${item.titleEn}</p></div><span class="game-study-source">《荒野大镖客：救赎2》 / RDR2</span></div>
